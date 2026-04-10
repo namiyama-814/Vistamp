@@ -1,0 +1,10 @@
+services:
+  web-app:
+    build: .
+    platform: linux/arm64
+    volumes:
+      - .:/app
+    tty: true
+    stdin_open: true
+    ports:
+      - "8000:8000"
