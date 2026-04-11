@@ -36,10 +36,11 @@ async function fetchSite(targetUrl) {
     const imageBuffer = await page.screenshot({ type: 'png' });
     
     await page.close();
+    console.info(`スクリーンショットを撮影しました：${targetUrl}`)
     return imageBuffer;
 
   } catch (error) {
-    console.error('Fetch Error:', error.message);
+    console.error('エラーが発生しました：', error.message);
     return null;
   } finally {
     if (browser) {
