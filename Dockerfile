@@ -1,4 +1,6 @@
-FROM node:20-slim
+FROM node:22-slim
+
+# パッケージのインストール
 RUN apt-get update && apt-get install -y \
     chromium \
     git \
@@ -16,3 +18,4 @@ WORKDIR /app
 COPY package.json yarn.lock* ./
 RUN yarn install
 COPY . .
+CMD ["sh", "run.sh"]

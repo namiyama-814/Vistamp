@@ -1,28 +1,50 @@
 const puppeteer = require('puppeteer');
+const { URL } = require('url');
 
- async function fetchSite(URL) {
+async function fetchSite(targetUrl) {
+  let browser = null;
   try {
-    const browser = await puppeteer.launch({
+    const parsedUrl = new URL(targetUrl);
+
+    if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+      throw new Error('Invalid protocol');
+    }
+
+    const hostname = parsedUrl.hostname.toLowerCase();
+    if (['localhost', '127.0.0.1', '0.0.0.0'].includes(hostname) || hostname.includes('internal')) {
+      throw new Error('Access denied');
+    }
+
+    browser = await puppeteer.launch({
       args: [
         '--no-sandbox',
-        '--disable-setuid-sandbox'
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-gpu'
       ],
-      executablePath: '/usr/bin/chromium'
+
+      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || '/usr/bin/google-chrome'
     });
 
     const page = await browser.newPage();
-    await page.setViewport({ width: 1920, height: 1080 });
+    
+    await page.setDefaultNavigationTimeout(20000);
+    await page.setViewport({ width: 1280, height: 720 });
 
-    await page.goto(URL, { waitUntil: 'networkidle2' });
-    console.log(`${URL}にアクセス中`);
+    await page.goto(targetUrl, { waitUntil: 'networkidle2' });
 
-    const imageBuffer = await page.screenshot({ fullPage: false });
-    console.log('撮影を完了しました');
-    await browser.close();
-
+    const imageBuffer = await page.screenshot({ type: 'png' });
+    
+    await page.close();
     return imageBuffer;
+
   } catch (error) {
-    console.error('エラーが発生しました:', error);
+    console.error('Fetch Error:', error.message);
+    return null;
+  } finally {
+    if (browser) {
+      await browser.close();
+    }
   }
 }
 

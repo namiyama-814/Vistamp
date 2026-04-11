@@ -34,8 +34,12 @@ app.post('/submit', async (c) => {
     'Content-Type': 'image/png',
   });
 });
+app.notFound((c) => { 
+  const html = pug.renderFile('./views/404.pug');
+  return c.html(html)
+ });
 
-const port = 8000;
+const port = 8000 || process.env.PORT
 console.log(`Server is running on http://localhost:${port}`);
 
 serve({

@@ -1,13 +1,17 @@
 {
-  "dependencies": {
-    "@hono/node-server": "^1.19.13",
-    "hono": "^4.12.12",
-    "pug": "^3.0.4",
-    "puppeteer": "^24.40.0"
-  },
   "name": "browser-shot",
   "version": "1.0.0",
   "main": "index.js",
   "author": "namiyama",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^1.19.13",
+    "hono": "^4.12.12",
+    "pug": "^3.0.4",
+    "puppeteer": "^24.40.0",
+    "url": "^0.11.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }
